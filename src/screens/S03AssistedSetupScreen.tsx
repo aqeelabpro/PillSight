@@ -64,6 +64,24 @@ export const S03AssistedSetupScreen: React.FC = () => {
     }
   };
 
+  const pickGallery = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(t.permissionDeniedTitle, t.permissionDeniedBody, [
+        { text: t.cancel, style: 'cancel' },
+        { text: t.openPhoneSettingsBtn, onPress: () => Linking.openSettings() },
+      ]);
+      return;
+    }
+    const res = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      quality: 0.7,
+    });
+    if (!res.canceled && res.assets[0]) {
+      setPhotoUri(res.assets[0].uri);
+    }
+  };
+
   const handleNext = () => {
     if (step === 1) {
       setStep(2);
@@ -136,9 +154,15 @@ export const S03AssistedSetupScreen: React.FC = () => {
           </View>
 
           <PrimaryButton
-            label={t.setupTakePhoto}
+            label={t.takePhotoBtn}
             onPress={pickCamera}
             icon="camera"
+          />
+          <PrimaryButton
+            label={t.pickGalleryBtn}
+            onPress={pickGallery}
+            variant="outline"
+            icon="images-outline"
           />
 
           <AppText variant="caption" color={COLORS.textSecondary} bold>

@@ -107,6 +107,7 @@ export interface TranslationStrings {
   medNameLabel: string;
   takePhotoBtn: string;
   pickGalleryBtn: string;
+  changePhotoBtn: string;
   deleteMedBtn: string;
   deleteConfirmTitle: string;
   deleteConfirmBody: string;
@@ -265,8 +266,9 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     step3HowMany: '3. کتنی گولی',
     step4Stock: '4. باقی گولیاں',
     medNameLabel: 'دوا کا نام',
-    takePhotoBtn: 'تصویر لیں',
-    pickGalleryBtn: 'گیلری سے چنیں',
+    takePhotoBtn: 'کیمرہ سے تصویر لیں',
+    pickGalleryBtn: 'گیلری سے تصویر اپلوڈ کریں',
+    changePhotoBtn: 'تصویر اپلوڈ / تبدیل کریں',
     deleteMedBtn: 'دوا حذف کریں',
     deleteConfirmTitle: 'دوا حذف کریں؟',
     deleteConfirmBody: 'یہ دوا اور اس کا آج کا ریکارڈ ہٹ جائے گا۔',
@@ -419,8 +421,9 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     step3HowMany: '3. Kitni goli',
     step4Stock: '4. Baqi goliyan',
     medNameLabel: 'Dawa ka naam',
-    takePhotoBtn: 'Tasveer Lein',
-    pickGalleryBtn: 'Gallery se chunein',
+    takePhotoBtn: 'Camera se Tasveer Lein',
+    pickGalleryBtn: 'Gallery se Upload Karein',
+    changePhotoBtn: 'Tasveer Upload / Tabdeel Karein',
     deleteMedBtn: 'Dawa khatam karein',
     deleteConfirmTitle: 'Dawa khatam karein?',
     deleteConfirmBody: 'Yeh dawa aur iska record list se hat jayega.',
@@ -573,8 +576,9 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     step3HowMany: '3. How many pills',
     step4Stock: '4. Remaining stock',
     medNameLabel: 'Medicine Name',
-    takePhotoBtn: 'Take Photo',
-    pickGalleryBtn: 'Pick from Gallery',
+    takePhotoBtn: 'Take Photo (Camera)',
+    pickGalleryBtn: 'Upload Photo (Gallery)',
+    changePhotoBtn: 'Upload / Change Photo',
     deleteMedBtn: 'Delete Medicine',
     deleteConfirmTitle: 'Delete this medicine?',
     deleteConfirmBody: 'This medicine and its schedule will be removed from your list.',

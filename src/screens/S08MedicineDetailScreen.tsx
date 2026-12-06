@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADII, SPACING } from '../theme/theme';
 import { useApp } from '../store/AppContext';
@@ -18,6 +19,7 @@ export const S08MedicineDetailScreen: React.FC = () => {
     todaysDoses,
     selectedMedicineId,
     undoDoseToday,
+    updateMedicine,
     navigate,
     goBack,
     setScreenSpeechText,
@@ -43,6 +45,24 @@ export const S08MedicineDetailScreen: React.FC = () => {
 
   const medDosesToday = todaysDoses.filter((d) => d.medicine.id === med.id);
 
+  const handleUploadPhoto = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(t.permissionDeniedTitle, t.permissionDeniedBody, [
+        { text: t.cancel, style: 'cancel' },
+        { text: t.openPhoneSettingsBtn, onPress: () => Linking.openSettings() },
+      ]);
+      return;
+    }
+    const res = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      quality: 0.7,
+    });
+    if (!res.canceled && res.assets[0]) {
+      updateMedicine({ ...med, photoUri: res.assets[0].uri });
+    }
+  };
+
   return (
     <ScreenLayout title={medName} onBack={goBack}>
       <View style={styles.photoCard}>
@@ -50,6 +70,12 @@ export const S08MedicineDetailScreen: React.FC = () => {
         <AppText variant="body" bold color={COLORS.textSecondary}>
           {`${t.remainingPillsLabel}: ${med.remainingPills}`}
         </AppText>
+        <PrimaryButton
+          label={t.changePhotoBtn}
+          onPress={handleUploadPhoto}
+          variant="outline"
+          icon="images-outline"
+        />
       </View>
 
       {/* Schedule */}
