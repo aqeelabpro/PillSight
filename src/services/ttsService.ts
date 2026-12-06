@@ -91,8 +91,8 @@ async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
 
 /**
  * Speaks text using:
- * 1. Deepgram Aura TTS (2.2s timeout)
- * 2. Offline expo-speech fallback when Deepgram fails or internet is unavailable
+ * 1. Deepgram Aura TTS (English only, 2.2s timeout)
+ * 2. Native expo-speech (instant Urdu ur-PK for Urdu/Roman Urdu, or en-US fallback when offline)
  */
 export async function speakWithBestVoice(
   text: string,
@@ -105,14 +105,17 @@ export async function speakWithBestVoice(
     return;
   }
 
-  try {
-    const dgBytes = await speakWithDeepgram(text);
-    if (dgBytes && dgBytes.length > 0) {
-      await playAudioBytes(dgBytes, onDone);
-      return;
+  // Deepgram aura-asteria-en is English-only; use it for English, and native ur-PK for Urdu
+  if (language === 'en') {
+    try {
+      const dgBytes = await speakWithDeepgram(text);
+      if (dgBytes && dgBytes.length > 0) {
+        await playAudioBytes(dgBytes, onDone);
+        return;
+      }
+    } catch {
+      // Fall through to offline expo-speech within 2.2s
     }
-  } catch {
-    // Fall through to offline expo-speech within 2.2s
   }
 
   try {
