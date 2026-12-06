@@ -24,7 +24,9 @@ export function formatReadableDate(dateKey: string): string {
   return `${parseInt(parts[2], 10)} ${monthNames[monthIdx]}`;
 }
 
-export const INITIAL_MEDICINES: Medicine[] = [
+export const INITIAL_MEDICINES: Medicine[] = [];
+
+export const DEMO_MEDICINES: Medicine[] = [
   {
     id: 'med-panadol',
     name: 'Panadol 500mg',
@@ -76,6 +78,10 @@ export const INITIAL_MEDICINES: Medicine[] = [
 ];
 
 export function buildInitialLogs(): DoseLog[] {
+  return [];
+}
+
+export function buildDemoLogs(): DoseLog[] {
   const d1 = getDateKey(-1);
   const d2 = getDateKey(-2);
   const d3 = getDateKey(-3);
@@ -206,7 +212,8 @@ export const INITIAL_SETTINGS: AppSettings = {
   pinEnabled: false,
   pinCode: '1234',
   autoAlertFamily: true,
-  setupCompleted: true, // Start ready with sample medicines; user can also launch Assisted Setup
+  walkthroughCompleted: false,
+  setupCompleted: false, // Start ready with sample medicines; user can also launch Assisted Setup
   familyContact: {
     name: 'بلال (بیٹا)',
     relationOrStore: 'Bilal (Beta)',

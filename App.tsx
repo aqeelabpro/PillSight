@@ -12,6 +12,7 @@ import {
 
 import { COLORS } from './src/theme/theme';
 import { AppProvider, useApp } from './src/store/AppContext';
+import { S00WalkthroughScreen } from './src/screens/S00WalkthroughScreen';
 import { S01SplashScreen } from './src/screens/S01SplashScreen';
 import { S02PinUnlockScreen } from './src/screens/S02PinUnlockScreen';
 import { S03AssistedSetupScreen } from './src/screens/S03AssistedSetupScreen';
@@ -31,6 +32,8 @@ const ScreenRouter: React.FC = () => {
   const { currentScreen } = useApp();
 
   switch (currentScreen) {
+    case 'S00':
+      return <S00WalkthroughScreen />;
     case 'S01':
       return <S01SplashScreen />;
     case 'S02':

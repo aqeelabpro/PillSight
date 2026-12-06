@@ -15,7 +15,19 @@ export interface TranslationStrings {
   savedMessage: string;
   next: string;
   done: string;
+  skip: string;
   loadingText: string;
+
+  // S-00 Walkthrough
+  walkLangTitle: string;
+  walkLangSub: string;
+  walkSlide1Title: string;
+  walkSlide1Sub: string;
+  walkSlide2Title: string;
+  walkSlide2Sub: string;
+  walkSlide3Title: string;
+  walkSlide3Sub: string;
+  walkStartBtn: string;
 
   // Time of day & Units
   morning: string;
@@ -185,7 +197,18 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     savedMessage: 'محفوظ ہو گیا',
     next: 'آگے',
     done: 'ہو گیا',
+    skip: 'چھوڑیں',
     loadingText: 'لوڈ ہو رہا ہے...',
+
+    walkLangTitle: 'زبان منتخب کریں',
+    walkLangSub: 'اپنی پسندیدہ زبان چنیں (آپ بعد میں سیٹنگز سے بدل سکتے ہیں)',
+    walkSlide1Title: 'تصویر سے دوا پہچانیں',
+    walkSlide1Sub: 'دوا کے پتے کی تصویر لیں یا گیلری سے اپلوڈ کریں — انگریزی نام پڑھنے کی ضرورت نہیں۔',
+    walkSlide2Title: 'ہر اسکرین پر آواز سنیں',
+    walkSlide2Sub: 'نیچے موجود "سنیے" بٹن دبائیں اور پوری معلومات اردو میں سنیں۔',
+    walkSlide3Title: 'محفوظ خوراک اور فوری مدد',
+    walkSlide3Sub: 'غلطی سے ڈبل خوراک نہیں ہوگی اور ضرورت پر فارماسسٹ یا گھر والوں کو فوراً کال کریں۔',
+    walkStartBtn: 'شروع کریں',
 
     morning: 'صبح',
     afternoon: 'دوپہر',
@@ -340,7 +363,18 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     savedMessage: 'Saved — mehfooz ho gaya',
     next: 'Aage',
     done: 'Ho Gaya',
+    skip: 'Skip',
     loadingText: 'Load ho raha hai...',
+
+    walkLangTitle: 'Zubaan Chunein',
+    walkLangSub: 'Apni pasandida zubaan chunein (baad mein Settings se badal sakte hain)',
+    walkSlide1Title: 'Tasveer se Dawa Pehchanein',
+    walkSlide1Sub: 'Dawa ke patte ki tasveer lein ya gallery se upload karein — English naam parhne ki zaroorat nahi.',
+    walkSlide2Title: 'Har Screen par Awaaz Sunein',
+    walkSlide2Sub: 'Neeche "Suniye" button dabayein aur poori maloomat awaaz mein sunein.',
+    walkSlide3Title: 'Mehfooz Khorak aur Fori Madad',
+    walkSlide3Sub: 'Ghalti se double dose nahi hogi aur zaroorat par pharmacist ya ghar walon ko foran call karein.',
+    walkStartBtn: 'Shuru Karein',
 
     morning: 'Subah',
     afternoon: 'Dopahar',
@@ -495,7 +529,18 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     savedMessage: 'Saved',
     next: 'Next',
     done: 'Done',
+    skip: 'Skip',
     loadingText: 'Loading...',
+
+    walkLangTitle: 'Choose Your Language',
+    walkLangSub: 'Pick your preferred language (you can change this later in Settings)',
+    walkSlide1Title: 'Identify Medicines by Photo',
+    walkSlide1Sub: 'Take a photo or upload from your gallery — no need to read or type English medicine names.',
+    walkSlide2Title: 'Listen on Every Screen',
+    walkSlide2Sub: 'Tap the "Listen" button at the bottom anytime to hear instructions read aloud.',
+    walkSlide3Title: 'Safe Dosing & Quick Help',
+    walkSlide3Sub: 'Prevents accidental double doses and lets you call your pharmacist or family in one tap.',
+    walkStartBtn: 'Get Started',
 
     morning: 'Morning',
     afternoon: 'Afternoon',

@@ -19,7 +19,9 @@ import {
   SnoozedDose,
 } from '../types';
 import {
+  buildDemoLogs,
   buildInitialLogs,
+  DEMO_MEDICINES,
   getDateKey,
   INITIAL_MEDICINES,
   INITIAL_SETTINGS,
@@ -27,9 +29,9 @@ import {
 import { TRANSLATIONS, TranslationStrings } from '../i18n/translations';
 
 const STORAGE_KEYS = {
-  MEDICINES: '@pillsight/medicines_v2',
-  LOGS: '@pillsight/logs_v2',
-  SETTINGS: '@pillsight/settings_v2',
+  MEDICINES: '@pillsight/medicines_v3',
+  LOGS: '@pillsight/logs_v3',
+  SETTINGS: '@pillsight/settings_v3',
 };
 
 interface NavigationParams {
@@ -370,11 +372,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const resetDemoData = useCallback(async () => {
-    const freshLogs = buildInitialLogs();
-    setMedicines(INITIAL_MEDICINES);
+    const freshLogs = buildDemoLogs();
+    setMedicines(DEMO_MEDICINES);
     setLogs(freshLogs);
     setSnoozedDoses([]);
-    setSettings(INITIAL_SETTINGS);
+    setSettings({ ...INITIAL_SETTINGS, walkthroughCompleted: true, setupCompleted: true });
     setScreenStateMode('ideal');
     await AsyncStorage.multiRemove([
       STORAGE_KEYS.MEDICINES,

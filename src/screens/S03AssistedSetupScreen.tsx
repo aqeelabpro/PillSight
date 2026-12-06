@@ -265,6 +265,14 @@ export const S03AssistedSetupScreen: React.FC = () => {
         label={step === 3 ? t.setupFinish : t.next}
         onPress={handleNext}
       />
+      <PrimaryButton
+        label={t.skip}
+        onPress={() => {
+          updateSettings({ setupCompleted: true });
+          goHome();
+        }}
+        variant="outline"
+      />
     </ScreenLayout>
   );
 };

@@ -14,6 +14,8 @@ export const S01SplashScreen: React.FC = () => {
     const timer = setTimeout(() => {
       if (settings.pinEnabled) {
         navigate('S02');
+      } else if (!settings.walkthroughCompleted) {
+        navigate('S00');
       } else if (!settings.setupCompleted) {
         navigate('S03');
       } else {
@@ -21,7 +23,7 @@ export const S01SplashScreen: React.FC = () => {
       }
     }, 1100);
     return () => clearTimeout(timer);
-  }, [isHydrated, navigate, settings.pinEnabled, settings.setupCompleted]);
+  }, [isHydrated, navigate, settings.pinEnabled, settings.walkthroughCompleted, settings.setupCompleted]);
 
   const { t } = useApp();
 

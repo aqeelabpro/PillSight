@@ -1,4 +1,5 @@
 export type ScreenId =
+  | 'S00'
   | 'S01'
   | 'S02'
   | 'S03'
@@ -78,6 +79,7 @@ export interface AppSettings {
   pinEnabled: boolean;
   pinCode: string;
   autoAlertFamily: boolean;
+  walkthroughCompleted: boolean;
   setupCompleted: boolean;
   familyContact: ContactInfo;
   pharmacistContact: ContactInfo;
