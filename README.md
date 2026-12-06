@@ -17,8 +17,8 @@ PillSight is an offline-first, photo-and-voice medication adherence application 
 - **Framework:** React Native + Expo (SDK 58, TypeScript)
 - **Typography:** `@expo-google-fonts/noto-nastaliq-urdu` (Noto Nastaliq Urdu 400–700)
 - **Icons:** `@expo/vector-icons` (Ionicons) & `react-native-svg` (custom blister-strip & pill illustrations)
-- **Speech / TTS:** `expo-speech`
-- **Camera / Media:** `expo-image-picker`
+- **Audio & TTS:** `expo-audio` + `expo-speech` (ElevenLabs `eleven_multilingual_v2` / Deepgram Aura with 2.2s automatic offline `expo-speech` fallback)
+- **Camera / Media:** `expo-image-picker` (Camera + Gallery photo upload)
 - **Local Storage:** `@react-native-async-storage/async-storage` (100% offline-first)
 
 ## How to Install and Run
@@ -42,8 +42,9 @@ Scan the QR code with **Expo Go** on Android, or press `a` to open in an Android
 - **Testing Screen States (Ideal / Empty / Loading / Error):** Open **Settings (S-13)** and scroll to **Testing / Screen States** to switch between `IDEAL`, `EMPTY`, `LOADING`, and `ERROR` states across S-04, S-05, S-07, and S-10, or tap **Reset Sample Data** to restore initial medicines and 5-day history.
 - **Languages:** Switch between **اردو (نستعلیق)**, **Roman Urdu**, and **English** in **Settings (S-13) → Text & Voice (S-14)**.
 
-## Implemented Screens (S-01 to S-14)
+## Implemented Screens (S-00 to S-14)
 
+- **S-00** First-Time Language Selection (`اردو` / `Roman Urdu` / `English`) & Visual Walkthrough with Skip
 - **S-01** Splash / Launch
 - **S-02** PIN Unlock
 - **S-03** Assisted Setup (3-step photo-first onboarding)
