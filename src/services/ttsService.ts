@@ -5,6 +5,13 @@ import { Language } from '../types';
 
 const TTS_TIMEOUT_MS = 2200;
 
+// Free-tier premade ElevenLabs voices (verified HTTP 200 with eleven_multilingual_v2)
+const ELEVENLABS_VOICES: Record<Language, string> = {
+  ur: 'EXAVITQu4vr4xnSDxMaL', // Sarah - Mature, Reassuring (supports Urdu via multilingual_v2)
+  roman: 'EXAVITQu4vr4xnSDxMaL', // Sarah
+  en: 'cgSgspJ2msm6clMCkdW9', // Jessica - Playful, Bright, Warm
+};
+
 let currentPlayer: AudioPlayer | null = null;
 
 export function stopAllSpeech(): void {
@@ -67,6 +74,38 @@ async function playAudioBytes(bytes: Uint8Array, onFinish: () => void): Promise<
   player.play();
 }
 
+async function speakWithElevenLabs(text: string, language: Language): Promise<Uint8Array | null> {
+  const apiKey = process.env.EXPO_PUBLIC_ELEVENLABS_API_KEY;
+  if (!apiKey) return null;
+
+  const voiceId = ELEVENLABS_VOICES[language] ?? ELEVENLABS_VOICES.ur;
+
+  const res = await fetchWithTimeout(
+    `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
+    {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg',
+      },
+      body: JSON.stringify({
+        text,
+        model_id: 'eleven_multilingual_v2',
+        voice_settings: {
+          stability: 0.55,
+          similarity_boost: 0.78,
+        },
+      }),
+    },
+    TTS_TIMEOUT_MS
+  );
+
+  if (!res.ok) return null;
+  const buf = await res.arrayBuffer();
+  return new Uint8Array(buf);
+}
+
 async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
   const apiKey = process.env.EXPO_PUBLIC_DEEPGRAM_API_KEY;
   if (!apiKey) return null;
@@ -91,8 +130,9 @@ async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
 
 /**
  * Speaks text using:
- * 1. Deepgram Aura TTS (English only, 2.2s timeout)
- * 2. Native expo-speech (instant Urdu ur-PK for Urdu/Roman Urdu, or en-US fallback when offline)
+ * 1. ElevenLabs multilingual_v2 (Sarah for Urdu/Roman Urdu, Jessica for English, 2.2s timeout)
+ * 2. Deepgram Aura TTS (English fallback, 2.2s timeout)
+ * 3. Offline expo-speech (ur-PK / en-US) when offline or APIs fail
  */
 export async function speakWithBestVoice(
   text: string,
@@ -105,7 +145,18 @@ export async function speakWithBestVoice(
     return;
   }
 
-  // Deepgram aura-asteria-en is English-only; use it for English, and native ur-PK for Urdu
+  // 1. ElevenLabs first (works for Urdu via Sarah + multilingual_v2, and English via Jessica)
+  try {
+    const elBytes = await speakWithElevenLabs(text, language);
+    if (elBytes && elBytes.length > 0) {
+      await playAudioBytes(elBytes, onDone);
+      return;
+    }
+  } catch {
+    // Fall through
+  }
+
+  // 2. Deepgram fallback for English only (since aura-asteria-en is English-only)
   if (language === 'en') {
     try {
       const dgBytes = await speakWithDeepgram(text);
@@ -114,10 +165,11 @@ export async function speakWithBestVoice(
         return;
       }
     } catch {
-      // Fall through to offline expo-speech within 2.2s
+      // Fall through to offline expo-speech
     }
   }
 
+  // 3. Offline native fallback
   try {
     const speechLang = language === 'en' ? 'en-US' : 'ur-PK';
     Speech.speak(text, {
