@@ -16,7 +16,7 @@ const SCALES: { key: TextScale; labelKey: 'textSizeSmall' | 'textSizeMedium' | '
 ];
 
 const LANGUAGES: { key: Language; label: string }[] = [
-  { key: 'ur', label: 'اردو (نستعلیق)' },
+  { key: 'ur', label: 'اردو' },
   { key: 'roman', label: 'Roman Urdu' },
   { key: 'en', label: 'English' },
 ];

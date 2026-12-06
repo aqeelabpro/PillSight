@@ -9,7 +9,7 @@ import { AppText } from '../components/AppText';
 import { PrimaryButton } from '../components/PrimaryButton';
 
 const LANGUAGES: { key: Language; label: string; nativeHint: string }[] = [
-  { key: 'ur', label: 'اردو (نستعلیق)', nativeHint: 'پاکستانی اردو تحریر اور آواز' },
+  { key: 'ur', label: 'اردو', nativeHint: 'پاکستانی اردو تحریر اور آواز' },
   { key: 'roman', label: 'Roman Urdu', nativeHint: 'Aasaan Roman Urdu alfaaz' },
   { key: 'en', label: 'English', nativeHint: 'English interface & voice' },
 ];
