@@ -39,8 +39,8 @@ export const PillQuantity: React.FC<PillQuantityProps> = ({ count, large = false
           </Svg>
         ))}
       </View>
-      <AppText variant={large ? 'heading' : 'body'} bold color={COLORS.textPrimary}>
-        {`${count} ${label}`}
+      <AppText variant={large ? 'heading' : 'body'} bold color={COLORS.textPrimary} align="center">
+        {`\u202B${count} ${label}\u202C`}
       </AppText>
     </View>
   );

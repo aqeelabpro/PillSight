@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surfaceMuted,
   },
   title: {
-    flexShrink: 1,
+    flex: 1,
   },
   rightBadge: {
     paddingHorizontal: SPACING.sm,

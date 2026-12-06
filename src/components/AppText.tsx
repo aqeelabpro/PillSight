@@ -12,8 +12,8 @@ interface AppTextProps extends TextProps {
 }
 
 const BASE_SIZES: Record<NonNullable<AppTextProps['variant']>, number> = {
-  title: 24,
-  heading: 20,
+  title: 23,
+  heading: 19,
   body: 16,
   caption: 14,
   button: 17,
@@ -43,9 +43,8 @@ export const AppText: React.FC<AppTextProps> = ({
       : FONTS.nastaliqRegular
     : undefined;
 
-  // Nastaliq Urdu has tall vertical ligatures; generous lineHeight & vertical padding prevent clipping
   const lineHeight = useNastaliq
-    ? Math.round(scaledSize * 2.15)
+    ? Math.round(scaledSize * 2.2)
     : Math.round(scaledSize * 1.4);
 
   const computedStyle: TextStyle = {
@@ -62,12 +61,22 @@ export const AppText: React.FC<AppTextProps> = ({
               ? '700'
               : '400',
         }),
-    ...(useNastaliq ? { paddingTop: 3, paddingBottom: 2, paddingHorizontal: 8 } : {}),
+    ...(useNastaliq ? { paddingTop: 4, paddingBottom: 3 } : {}),
   };
 
+  // Pad Urdu Nastaliq strings with hair/en spaces so Android StaticLayout never clips overhanging swashes
+  const displayContent =
+    useNastaliq && typeof children === 'string' && children.length > 0
+      ? `\u2002${children}\u2002`
+      : children;
+
   return (
-    <Text style={[styles.base, computedStyle, style]} {...rest}>
-      {children}
+    <Text
+      textBreakStrategy="simple"
+      style={[styles.base, computedStyle, style]}
+      {...rest}
+    >
+      {displayContent}
     </Text>
   );
 };
