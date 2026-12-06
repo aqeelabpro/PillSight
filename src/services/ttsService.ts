@@ -3,8 +3,12 @@ import { File, Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
 import { Language } from '../types';
 
-// ElevenLabs Jessica voice ID (Playful, Bright, Warm)
-const ELEVENLABS_JESSICA_VOICE_ID = 'cgSgspJ2msm6clMCkdW9';
+// Language-matched ElevenLabs voices
+const VOICE_BY_LANGUAGE: Record<Language, string> = {
+  ur: 'UT6USLtoAlXHj5k4sOLY', // Reva - Warm Urdu Narration (gentle, native Urdu)
+  roman: 'UT6USLtoAlXHj5k4sOLY', // Reva - Warm Urdu Narration
+  en: 'cgSgspJ2msm6clMCkdW9', // Jessica - Playful, Bright, Warm (English)
+};
 
 let currentPlayer: AudioPlayer | null = null;
 
@@ -54,12 +58,28 @@ async function playAudioBytes(bytes: Uint8Array, onFinish: () => void): Promise<
   player.play();
 }
 
-async function speakWithElevenLabs(text: string): Promise<Uint8Array | null> {
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit,
+  timeoutMs = 3500
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function speakWithElevenLabs(text: string, language: Language): Promise<Uint8Array | null> {
   const apiKey = process.env.EXPO_PUBLIC_ELEVENLABS_API_KEY;
   if (!apiKey) return null;
 
-  const res = await fetch(
-    `https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_JESSICA_VOICE_ID}`,
+  const voiceId = VOICE_BY_LANGUAGE[language] ?? VOICE_BY_LANGUAGE.ur;
+
+  const res = await fetchWithTimeout(
+    `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
     {
       method: 'POST',
       headers: {
@@ -87,7 +107,7 @@ async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
   const apiKey = process.env.EXPO_PUBLIC_DEEPGRAM_API_KEY;
   if (!apiKey) return null;
 
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     'https://api.deepgram.com/v1/speak?model=aura-asteria-en',
     {
       method: 'POST',
@@ -122,7 +142,7 @@ export async function speakWithBestVoice(
   }
 
   try {
-    const elBytes = await speakWithElevenLabs(text);
+    const elBytes = await speakWithElevenLabs(text, language);
     if (elBytes && elBytes.length > 0) {
       await playAudioBytes(elBytes, onDone);
       return;
