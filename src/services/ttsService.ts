@@ -3,12 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Speech from 'expo-speech';
 import { Language } from '../types';
 
-// Language-matched ElevenLabs voices
-const VOICE_BY_LANGUAGE: Record<Language, string> = {
-  ur: 'UT6USLtoAlXHj5k4sOLY', // Reva - Warm Urdu Narration (gentle, native Urdu)
-  roman: 'UT6USLtoAlXHj5k4sOLY', // Reva - Warm Urdu Narration
-  en: 'cgSgspJ2msm6clMCkdW9', // Jessica - Playful, Bright, Warm (English)
-};
+const TTS_TIMEOUT_MS = 2200;
 
 let currentPlayer: AudioPlayer | null = null;
 
@@ -26,6 +21,20 @@ export function stopAllSpeech(): void {
       // ignore
     }
     currentPlayer = null;
+  }
+}
+
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit,
+  timeoutMs = TTS_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -58,51 +67,6 @@ async function playAudioBytes(bytes: Uint8Array, onFinish: () => void): Promise<
   player.play();
 }
 
-async function fetchWithTimeout(
-  url: string,
-  options: RequestInit,
-  timeoutMs = 3500
-): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function speakWithElevenLabs(text: string, language: Language): Promise<Uint8Array | null> {
-  const apiKey = process.env.EXPO_PUBLIC_ELEVENLABS_API_KEY;
-  if (!apiKey) return null;
-
-  const voiceId = VOICE_BY_LANGUAGE[language] ?? VOICE_BY_LANGUAGE.ur;
-
-  const res = await fetchWithTimeout(
-    `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
-    {
-      method: 'POST',
-      headers: {
-        'xi-api-key': apiKey,
-        'Content-Type': 'application/json',
-        Accept: 'audio/mpeg',
-      },
-      body: JSON.stringify({
-        text,
-        model_id: 'eleven_multilingual_v2',
-        voice_settings: {
-          stability: 0.55,
-          similarity_boost: 0.78,
-        },
-      }),
-    }
-  );
-
-  if (!res.ok) return null;
-  const buf = await res.arrayBuffer();
-  return new Uint8Array(buf);
-}
-
 async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
   const apiKey = process.env.EXPO_PUBLIC_DEEPGRAM_API_KEY;
   if (!apiKey) return null;
@@ -116,7 +80,8 @@ async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ text }),
-    }
+    },
+    TTS_TIMEOUT_MS
   );
 
   if (!res.ok) return null;
@@ -126,9 +91,8 @@ async function speakWithDeepgram(text: string): Promise<Uint8Array | null> {
 
 /**
  * Speaks text using:
- * 1. ElevenLabs (Jessica voice, multilingual v2)
- * 2. Deepgram Aura TTS (fallback)
- * 3. Offline expo-speech (fallback when offline)
+ * 1. Deepgram Aura TTS (2.2s timeout)
+ * 2. Offline expo-speech fallback when Deepgram fails or internet is unavailable
  */
 export async function speakWithBestVoice(
   text: string,
@@ -142,23 +106,13 @@ export async function speakWithBestVoice(
   }
 
   try {
-    const elBytes = await speakWithElevenLabs(text, language);
-    if (elBytes && elBytes.length > 0) {
-      await playAudioBytes(elBytes, onDone);
-      return;
-    }
-  } catch {
-    // Fall through to Deepgram
-  }
-
-  try {
     const dgBytes = await speakWithDeepgram(text);
     if (dgBytes && dgBytes.length > 0) {
       await playAudioBytes(dgBytes, onDone);
       return;
     }
   } catch {
-    // Fall through to offline expo-speech
+    // Fall through to offline expo-speech within 2.2s
   }
 
   try {
