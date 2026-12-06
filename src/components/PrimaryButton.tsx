@@ -102,11 +102,14 @@ const styles = StyleSheet.create({
   inner: {
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 1,
+    paddingHorizontal: 6,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: SPACING.sm,
+    flexShrink: 1,
   },
 });

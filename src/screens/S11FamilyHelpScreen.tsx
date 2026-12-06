@@ -44,7 +44,7 @@ export const S11FamilyHelpScreen: React.FC = () => {
             {t.callPharmacistCard}
           </AppText>
           <AppText variant="body" color={COLORS.textSecondary}>
-            {`${settings.pharmacistContact.name} — ${settings.pharmacistContact.phone}`}
+            {`${settings.pharmacistContact.name} — \u202A${settings.pharmacistContact.phone}\u202C`}
           </AppText>
         </View>
       </TouchableOpacity>
@@ -63,7 +63,7 @@ export const S11FamilyHelpScreen: React.FC = () => {
             {t.tellFamilyCard}
           </AppText>
           <AppText variant="body" color={COLORS.textSecondary}>
-            {`${settings.familyContact.name} — ${settings.familyContact.phone}`}
+            {`${settings.familyContact.name} — \u202A${settings.familyContact.phone}\u202C`}
           </AppText>
         </View>
       </TouchableOpacity>

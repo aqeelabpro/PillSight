@@ -62,7 +62,7 @@ export const AppText: React.FC<AppTextProps> = ({
               ? '700'
               : '400',
         }),
-    ...(useNastaliq ? { paddingTop: 3, paddingBottom: 2 } : {}),
+    ...(useNastaliq ? { paddingTop: 3, paddingBottom: 2, paddingHorizontal: 8 } : {}),
   };
 
   return (

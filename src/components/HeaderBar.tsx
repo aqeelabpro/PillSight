@@ -30,7 +30,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             <Ionicons name="arrow-back" size={26} color={COLORS.textPrimary} />
           </TouchableOpacity>
         )}
-        <AppText variant="title" bold numberOfLines={1} style={styles.title}>
+        <AppText variant="title" bold style={styles.title}>
           {title}
         </AppText>
       </View>

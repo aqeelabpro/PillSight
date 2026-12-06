@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Speech from 'expo-speech';
+import { speakWithBestVoice, stopAllSpeech } from '../services/ttsService';
 import {
   AppSettings,
   ConfirmationRecord,
@@ -140,31 +140,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [settings, isHydrated]);
 
   const stopSpeaking = useCallback(() => {
-    try {
-      Speech.stop();
-    } catch {
-      // ignore
-    }
+    stopAllSpeech();
     setIsSpeaking(false);
   }, []);
 
   const speakText = useCallback(
     (text: string) => {
       if (!text) return;
-      try {
-        Speech.stop();
-        setIsSpeaking(true);
-        const speechLang = settings.language === 'en' ? 'en-US' : 'ur-PK';
-        Speech.speak(text, {
-          language: speechLang,
-          rate: 0.88, // Slightly slower for elderly comprehension
-          onDone: () => setIsSpeaking(false),
-          onStopped: () => setIsSpeaking(false),
-          onError: () => setIsSpeaking(false),
-        });
-      } catch {
-        setIsSpeaking(false);
-      }
+      setIsSpeaking(true);
+      speakWithBestVoice(text, settings.language, () => setIsSpeaking(false)).catch(() =>
+        setIsSpeaking(false)
+      );
     },
     [settings.language]
   );
