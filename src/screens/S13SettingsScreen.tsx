@@ -24,6 +24,7 @@ export const S13SettingsScreen: React.FC = () => {
   const [editTarget, setEditTarget] = useState<'family' | 'pharmacist' | null>(null);
   const [phoneDraft, setPhoneDraft] = useState('');
   const [showAbout, setShowAbout] = useState(false);
+  const [savedBanner, setSavedBanner] = useState(false);
 
   useEffect(() => {
     setScreenSpeechText(
@@ -48,12 +49,28 @@ export const S13SettingsScreen: React.FC = () => {
       });
     }
     setEditTarget(null);
+    setSavedBanner(true);
+    setTimeout(() => setSavedBanner(false), 2000);
   };
 
-  const stateModes: ScreenStateMode[] = ['ideal', 'empty', 'loading', 'error'];
+  const stateOptions: { key: ScreenStateMode; label: string }[] = [
+    { key: 'ideal', label: t.stateIdeal },
+    { key: 'empty', label: t.stateEmpty },
+    { key: 'loading', label: t.stateLoading },
+    { key: 'error', label: t.stateError },
+  ];
 
   return (
     <ScreenLayout title={t.settingsTitle} onBack={goBack}>
+      {savedBanner ? (
+        <View style={styles.savedBanner}>
+          <Ionicons name="checkmark-circle" size={24} color={COLORS.success} />
+          <AppText variant="body" bold color={COLORS.success}>
+            {t.savedMessage}
+          </AppText>
+        </View>
+      ) : null}
+
       {/* Text & Voice -> S-14 */}
       <TouchableOpacity
         style={styles.rowCard}
@@ -183,18 +200,18 @@ export const S13SettingsScreen: React.FC = () => {
           {t.demoStateLabel}
         </AppText>
         <View style={styles.stateChips}>
-          {stateModes.map((mode) => (
+          {stateOptions.map((opt) => (
             <TouchableOpacity
-              key={mode}
-              onPress={() => setScreenStateMode(mode)}
-              style={[styles.stateChip, screenStateMode === mode && styles.stateChipActive]}
+              key={opt.key}
+              onPress={() => setScreenStateMode(opt.key)}
+              style={[styles.stateChip, screenStateMode === opt.key && styles.stateChipActive]}
             >
               <AppText
                 variant="caption"
                 bold
-                color={screenStateMode === mode ? COLORS.textOnPrimary : COLORS.textPrimary}
+                color={screenStateMode === opt.key ? COLORS.textOnPrimary : COLORS.textPrimary}
               >
-                {mode.toUpperCase()}
+                {opt.label}
               </AppText>
             </TouchableOpacity>
           ))}
@@ -229,6 +246,17 @@ export const S13SettingsScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  savedBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: SPACING.sm,
+    backgroundColor: COLORS.successLight,
+    borderRadius: RADII.md,
+    borderWidth: 2,
+    borderColor: COLORS.success,
+    padding: SPACING.sm,
+  },
   rowCard: {
     flexDirection: 'row',
     alignItems: 'center',

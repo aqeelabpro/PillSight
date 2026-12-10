@@ -168,6 +168,10 @@ export interface TranslationStrings {
   aboutDesc: string;
   demoSectionTitle: string;
   demoStateLabel: string;
+  stateIdeal: string;
+  stateEmpty: string;
+  stateLoading: string;
+  stateError: string;
   resetDemoBtn: string;
 
   // S-14 Text & Voice
@@ -335,7 +339,11 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     aboutRow: 'ایپ کے بارے میں',
     aboutDesc: 'پِل سائٹ — تصویر اور آواز سے دوا کی یاددہانی (بغیر انٹرنیٹ)',
     demoSectionTitle: 'ٹیسٹنگ / اسٹیٹ موڈ',
-    demoStateLabel: 'اسکرین حالت (مثالی / خالی / لوڈنگ / خرابی)',
+    demoStateLabel: 'اسکرین کی حالت منتخب کریں',
+    stateIdeal: 'مثالی',
+    stateEmpty: 'خالی',
+    stateLoading: 'لوڈنگ',
+    stateError: 'خرابی',
     resetDemoBtn: 'نمونہ ڈیٹا بحال کریں',
 
     textVoiceTitle: 'تحریر اور آواز',
@@ -501,7 +509,11 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     aboutRow: 'App ke baare mein',
     aboutDesc: 'PillSight — tasveer aur awaaz se dawa yaad rakhne ki app',
     demoSectionTitle: 'Testing / Screen States',
-    demoStateLabel: 'Screen state (Ideal / Empty / Loading / Error)',
+    demoStateLabel: 'Screen ki haalat chunein',
+    stateIdeal: 'Misali',
+    stateEmpty: 'Khaali',
+    stateLoading: 'Loading',
+    stateError: 'Kharabi',
     resetDemoBtn: 'Sample Data Reset Karein',
 
     textVoiceTitle: 'Text & Voice',
@@ -667,7 +679,11 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
     aboutRow: 'About App',
     aboutDesc: 'PillSight — Photo & Voice Medication Adherence (Offline-First)',
     demoSectionTitle: 'Testing / Screen States',
-    demoStateLabel: 'Screen state (Ideal / Empty / Loading / Error)',
+    demoStateLabel: 'Select screen state',
+    stateIdeal: 'Ideal',
+    stateEmpty: 'Empty',
+    stateLoading: 'Loading',
+    stateError: 'Error',
     resetDemoBtn: 'Reset Sample Data',
 
     textVoiceTitle: 'Text & Voice',
